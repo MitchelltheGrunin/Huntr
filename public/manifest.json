@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Huntr",
-  "version": "0.1.0",
-  "description": "Get alerted when your favorite companies are hiring. Huntr links what you love to where you should work.",
+  "name": "Artemis",
+  "version": "0.2.0",
+  "description": "AI-powered job search: import your resume, match jobs, generate tailored applications.",
   "permissions": [
     "storage",
     "identity",
-    "tabs"
+    "tabs",
+    "activeTab",
+    "scripting"
   ],
   "action": {
     "default_popup": "index.html",
@@ -20,12 +22,25 @@
     "service_worker": "background.js",
     "type": "module"
   },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/in/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "host_permissions": [
-    "https://*.supabase.co/*"
-  ]
+    "https://*.supabase.co/*",
+    "https://www.linkedin.com/*",
+    "https://jsearch.p.rapidapi.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
 }
